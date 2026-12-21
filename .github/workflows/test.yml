@@ -18,3 +18,11 @@ jobs:
           node -v
           git --version
           Get-ChildItem
+      - name: Deploy to test folder
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $target = "C:\data\cicd-test"
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          Copy-Item "$env:GITHUB_WORKSPACE\*" -Destination $target -Recurse -Force
+          Get-ChildItem $target
