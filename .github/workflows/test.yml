@@ -26,3 +26,12 @@ jobs:
           New-Item -ItemType Directory -Force -Path $target | Out-Null
           Copy-Item "$env:GITHUB_WORKSPACE\*" -Destination $target -Recurse -Force
           Get-ChildItem $target
+      - name: Restart app
+        shell: powershell
+        env:
+          RUNNER_TRACKING_ID: ""
+        run: |
+          cd C:\data\cicd-test
+          pm2 startOrRestart ecosystem.config.cjs
+          if ($LASTEXITCODE) { exit 1 }
+          pm2 list    
