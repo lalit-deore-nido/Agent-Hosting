@@ -1,0 +1,20 @@
+name: test-runner
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  hello:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check machine
+        shell: powershell
+        run: |
+          hostname
+          whoami
+          node -v
+          git --version
+          Get-ChildItem
